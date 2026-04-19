@@ -1,0 +1,2514 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bola Na Camisola | Premium Football Store</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #020202;
+      --panel: rgba(24, 24, 27, 0.68);
+      --panel-strong: #111111;
+      --muted: #9ca3af;
+      --line: rgba(255,255,255,0.08);
+      --line-soft: rgba(255,255,255,0.05);
+      --white: #ffffff;
+      --primary: #cc0000;
+      --gold: #d4af37;
+      --green: #16a34a;
+      --blue: #0070ba;
+      --revolut: #0075ff;
+      --radius: 28px;
+      --shadow: 0 24px 60px rgba(0,0,0,0.45);
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .display { font-family: "Outfit", sans-serif; }
+    .muted { color: var(--muted); }
+    .gold { color: var(--gold); }
+    .hidden { display: none !important; }
+    .desktop-only { display: none; }
+    .mobile-only { display: flex; }
+
+    .bg-glow {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: .38;
+    }
+    .bg-glow.primary { background: rgba(204,0,0,.22); }
+    .bg-glow.gold { background: rgba(212,175,55,.12); }
+    .bg-glow.small { width: 280px; height: 280px; }
+    .bg-glow.large { width: 560px; height: 560px; }
+
+    .site-shell {
+      min-height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at top right, rgba(204,0,0,.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(212,175,55,.05), transparent 25%),
+        var(--bg);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transition: .35s ease;
+      padding: 22px 0;
+    }
+    .navbar.scrolled {
+      padding: 14px 0;
+      background: rgba(0,0,0,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-soft);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff, #f3f4f6);
+      color: var(--primary);
+      font-weight: 900;
+      letter-spacing: .08em;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 6px 24px rgba(255,255,255,.08);
+      font-family: "Outfit", sans-serif;
+    }
+    .brand-text {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .25em;
+      font-weight: 800;
+      color: #f3f4f6;
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(260px, 100%);
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px 12px 40px;
+      outline: none;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: .25s ease;
+    }
+    .search-input::placeholder { color: #6b7280; }
+    .search-input:focus {
+      border-color: rgba(212,175,55,.55);
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.08);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .6;
+      font-size: 13px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .nav-btn {
+      background: none;
+      border: 0;
+      color: #9ca3af;
+      padding: 18px 0;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .2s ease;
+    }
+    .nav-btn:hover { color: #fff; }
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 220px;
+      background: rgba(16,16,18,.95);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 10px 0;
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 8px;
+      transition: .2s ease;
+      box-shadow: var(--shadow);
+    }
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+    .dropdown button {
+      width: 100%;
+      border: 0;
+      background: none;
+      color: #a1a1aa;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      transition: .2s ease;
+    }
+    .dropdown button:hover {
+      color: #fff;
+      background: rgba(255,255,255,.03);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+    .icon-btn,
+    .mobile-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #111111;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: .2s ease;
+      position: relative;
+    }
+    .icon-btn:hover,
+    .mobile-btn:hover { transform: translateY(-1px); }
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      font-size: 9px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 2px solid #000;
+    }
+    .shop-btn {
+      background: var(--primary);
+      color: white;
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 999px;
+      padding: 14px 24px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 11px;
+      font-weight: 900;
+      transition: .2s ease;
+      box-shadow: 0 0 18px rgba(204,0,0,.22);
+    }
+    .shop-btn:hover { background: #a60000; }
+
+    .top-spacer { height: 96px; }
+
+    .mobile-hint {
+      background: #111111;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 900;
+      color: #9ca3af;
+    }
+
+    .promo-banner {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(212,175,55,.1);
+      border-bottom: 1px solid rgba(212,175,55,.1);
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.9), rgba(77,0,0,.52), rgba(0,0,0,.9)),
+        url('https://images.unsplash.com/photo-1551989137-975979878201?q=80&w=1500&auto=format&fit=crop') center/cover;
+    }
+    .promo-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: marquee 30s linear infinite;
+      padding: 18px 0;
+    }
+    .promo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "Outfit", sans-serif;
+      text-transform: uppercase;
+    }
+    .promo-item .tiny {
+      color: rgba(255,255,255,.4);
+      letter-spacing: .35em;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .promo-item .offer {
+      font-size: 15px;
+      font-weight: 800;
+      font-style: italic;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(212,175,55,.55);
+    }
+
+    .main-content { min-height: 70vh; position: relative; }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 130px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 50px 0 80px;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(2,2,2,1), rgba(2,2,2,.2), rgba(2,2,2,1)),
+        radial-gradient(circle at center, transparent 20%, rgba(2,2,2,.45) 100%),
+        url('https://images.unsplash.com/photo-1524015368236-bbf6f72545b6?q=80&w=2000&auto=format&fit=crop') center/cover;
+      opacity: .5;
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: .08;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+      letter-spacing: .55em;
+      font-size: 9px;
+      color: rgba(212,175,55,.82);
+    }
+    .hero-line {
+      width: 24px;
+      height: 1px;
+      background: rgba(212,175,55,.5);
+    }
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(34px, 6vw, 82px);
+      line-height: 1.06;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin: 0;
+    }
+    .hero h1 span {
+      color: var(--gold);
+      font-weight: 600;
+      text-shadow: 0 0 22px rgba(212,175,55,.28);
+    }
+    .hero-divider {
+      width: 74px;
+      height: 1px;
+      background: rgba(212,175,55,.35);
+      margin: 26px auto 0;
+    }
+
+    .section {
+      position: relative;
+      padding: 56px 0 84px;
+      overflow: hidden;
+    }
+    .section-header { margin-bottom: 34px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: .48em;
+      color: rgba(212,175,55,.82);
+    }
+    .eyebrow-line {
+      width: 42px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+    .section-title {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: .95;
+      font-size: clamp(34px, 6vw, 72px);
+      text-shadow: 0 0 20px rgba(212,175,55,.18);
+    }
+    .section-meta {
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .selector {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      position: relative;
+    }
+    .selector-button {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(24,24,27,.55);
+      color: white;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: .25s ease;
+      backdrop-filter: blur(12px);
+    }
+    .selector-button:hover { border-color: rgba(212,175,55,.3); }
+    .selector-label {
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .3em;
+      color: #71717a;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .selector-value {
+      font-family: "Outfit", sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .selector-button .chev {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      transition: .25s ease;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .selector.open .selector-button .chev {
+      background: var(--gold);
+      color: #000;
+      transform: rotate(180deg);
+      border-color: var(--gold);
+    }
+    .selector-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: rgba(17,17,17,.96);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 12;
+      backdrop-filter: blur(18px);
+    }
+    .selector.open .selector-menu { display: block; }
+    .selector-option {
+      width: 100%;
+      background: none;
+      border: 0;
+      text-align: left;
+      color: #a1a1aa;
+      padding: 18px 22px;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      transition: .2s ease;
+    }
+    .selector-option:last-child { border-bottom: 0; }
+    .selector-option:hover,
+    .selector-option.active {
+      background: rgba(255,255,255,.04);
+      color: var(--gold);
+    }
+    .section-subtitle-center {
+      text-align: center;
+      color: #6b7280;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .4em;
+      font-weight: 800;
+      margin: 0 0 30px;
+    }
+
+    .grid-products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 30px;
+      overflow: hidden;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.06);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,175,55,.25);
+      box-shadow: 0 26px 52px rgba(0,0,0,.4);
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 3.5 / 4.5;
+      overflow: hidden;
+      background: #0b0b0b;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.05); }
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(204,0,0,.95);
+      color: white;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 999px;
+      padding: 6px 10px;
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      z-index: 2;
+    }
+    .buy-fab {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      border: 0;
+      border-radius: 999px;
+      background: white;
+      color: black;
+      padding: 12px 14px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      transition: .2s ease;
+    }
+    .buy-fab:hover { background: var(--gold); }
+    .buy-fab.added {
+      background: var(--green);
+      color: white;
+    }
+    .card-body { padding: 18px; }
+    .sizes-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #71717a;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 900;
+    }
+    .sizes-head .line { height: 1px; flex: 1; background: rgba(255,255,255,.05); }
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      transition: .2s ease;
+    }
+    .size-row.shake { animation: shake .22s ease-in-out 2; }
+    .size-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      color: #9ca3af;
+      font-size: 10px;
+      font-weight: 900;
+      transition: .2s ease;
+    }
+    .size-btn:hover { border-color: rgba(255,255,255,.25); color: white; }
+    .size-btn.active {
+      background: var(--gold);
+      color: black;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(212,175,55,.28);
+    }
+    .product-name {
+      margin: 0 0 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    .card:hover .product-name { color: var(--gold); }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .stars {
+      font-size: 11px;
+      color: #a1a1aa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-alert {
+      margin-top: 34px;
+      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(24,24,27,.45);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: .25s ease;
+    }
+    .wa-alert:hover { background: rgba(24,24,27,.65); }
+    .wa-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .wa-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(22,163,74,.1);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .wa-text {
+      color: #d4d4d8;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .wa-btn {
+      align-self: flex-start;
+      border: 1px solid rgba(255,255,255,.06);
+      background: #27272a;
+      color: white;
+      border-radius: 999px;
+      padding: 12px 18px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: .2s ease;
+    }
+    .wa-btn:hover { background: var(--green); }
+
+    .differentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .diff-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 34px;
+      background: rgba(24,24,27,.4);
+      border: 1px solid rgba(255,255,255,.05);
+      transition: .25s ease;
+      overflow: hidden;
+    }
+    .diff-card:hover {
+      background: rgba(24,24,27,.55);
+      border-color: rgba(212,175,55,.18);
+      transform: translateY(-3px);
+    }
+    .diff-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(225deg, rgba(212,175,55,.1), transparent 70%);
+      opacity: 0;
+      transition: .25s ease;
+    }
+    .diff-card:hover .diff-corner { opacity: 1; }
+    .diff-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: #111111;
+      border: 1px solid rgba(255,255,255,.05);
+      color: var(--gold);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+    .diff-title {
+      margin: 0 0 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+    .diff-desc {
+      margin: 0;
+      color: #a1a1aa;
+      line-height: 1.75;
+      font-size: 17px;
+      font-weight: 300;
+    }
+    .diff-line {
+      margin-top: 18px;
+      width: 54px;
+      height: 2px;
+      background: rgba(255,255,255,.08);
+      transition: .25s ease;
+    }
+    .diff-card:hover .diff-line { width: 110px; background: var(--primary); }
+
+    .search-empty {
+      text-align: center;
+      padding: 72px 18px;
+      border-radius: 36px;
+      background: rgba(255,255,255,.01);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .search-empty .big {
+      font-size: 62px;
+      opacity: .18;
+      margin-bottom: 18px;
+    }
+    .search-empty h3 {
+      margin: 0 0 12px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .search-empty p {
+      margin: 0;
+      color: #71717a;
+      max-width: 540px;
+      margin-inline: auto;
+      line-height: 1.65;
+    }
+
+    .footer {
+      position: relative;
+      padding: 74px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.05);
+      background:
+        radial-gradient(circle at 50% 100%, rgba(204,0,0,.08), transparent 60%),
+        radial-gradient(circle at top left, rgba(212,175,55,.05), transparent 35%),
+        #050505;
+      overflow: hidden;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      margin-bottom: 38px;
+    }
+    .footer-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--primary);
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      letter-spacing: .08em;
+      border: 1px solid rgba(212,175,55,.2);
+      box-shadow: 0 0 20px rgba(212,175,55,.06);
+      cursor: pointer;
+    }
+    .footer-desc {
+      margin: 16px 0 22px;
+      max-width: 560px;
+      color: #a1a1aa;
+      line-height: 1.8;
+      font-size: 16px;
+      font-weight: 300;
+    }
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(24,24,27,.55);
+      color: #9ca3af;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: .2s ease;
+      font-size: 18px;
+    }
+    .social-btn:hover {
+      color: var(--gold);
+      border-color: rgba(212,175,55,.3);
+      background: rgba(39,39,42,.8);
+    }
+    .footer h5 {
+      margin: 0 0 18px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-weight: 900;
+      color: white;
+      font-family: "Outfit", sans-serif;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: 0;
+      color: #9ca3af;
+      padding: 0;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .footer-links button:hover,
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .copyright {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font-weight: 900;
+      color: #6b7280;
+      text-align: center;
+    }
+    .payments {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: .45;
+      filter: grayscale(1);
+    }
+    .pay-chip {
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255,255,255,.03);
+    }
+
+    .float-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+    }
+    .float-wa a {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #16a34a;
+      color: white;
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 26px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s ease;
+    }
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100vh;
+      background: #111111;
+      border-left: 1px solid rgba(255,255,255,.05);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .28s ease;
+      box-shadow: -16px 0 36px rgba(0,0,0,.38);
+    }
+    .drawer.show { transform: translateX(0); }
+    .drawer-head {
+      padding: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(0,0,0,.18);
+    }
+    .drawer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: rgba(204,0,0,.1);
+      border: 1px solid rgba(204,0,0,.2);
+      font-size: 20px;
+    }
+    .drawer-title {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -.03em;
+    }
+    .drawer-subtitle {
+      margin: 4px 0 0;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      color: #9ca3af;
+      font-size: 18px;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow: auto;
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+    .drawer-foot {
+      padding: 22px;
+      border-top: 1px solid rgba(255,255,255,.05);
+      background: rgba(0,0,0,.18);
+      display: grid;
+      gap: 16px;
+    }
+    .promo-note,
+    .active-pack {
+      padding: 16px;
+      border-radius: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .promo-note {
+      background: rgba(212,175,55,.06);
+      border: 1px solid rgba(212,175,55,.18);
+    }
+    .active-pack {
+      background: rgba(34,197,94,.06);
+      border: 1px solid rgba(34,197,94,.18);
+    }
+    .note-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .promo-note .note-icon { background: rgba(212,175,55,.12); color: var(--gold); }
+    .active-pack .note-icon { background: rgba(34,197,94,.12); color: #22c55e; }
+    .note-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      margin-bottom: 5px;
+    }
+    .note-copy {
+      font-size: 11px;
+      color: #a1a1aa;
+      line-height: 1.55;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .cart-thumb {
+      width: 86px;
+      height: 102px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0a0a0a;
+    }
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cart-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
+    }
+    .cart-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .cart-size {
+      color: #71717a;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 900;
+    }
+    .cart-size span { color: var(--gold); }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cart-price { font-size: 18px; font-weight: 800; }
+    .remove-btn {
+      border: 0;
+      background: none;
+      color: #71717a;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      padding: 0;
+    }
+    .remove-btn:hover { color: #ef4444; }
+
+    .empty-cart {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #71717a;
+      gap: 10px;
+    }
+    .empty-bag {
+      width: 84px;
+      height: 84px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.05);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      opacity: .45;
+    }
+
+    .total-box {
+      display: grid;
+      gap: 10px;
+    }
+    .save-row,
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .save-row {
+      color: #22c55e;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+    .total-row .label {
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+    .total-row .value {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+
+    .pay-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 18px 16px;
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      transition: .2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .pay-btn:hover { transform: translateY(-1px); }
+    .pay-btn.paypal { background: var(--blue); box-shadow: 0 10px 28px rgba(0,112,186,.25); }
+    .pay-btn.revolut { background: var(--revolut); box-shadow: 0 10px 28px rgba(0,117,255,.25); }
+    .pay-btn.whatsapp { background: var(--green); box-shadow: 0 10px 28px rgba(22,163,74,.25); }
+    .pay-note {
+      color: #71717a;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 95;
+      transform: translateX(100%);
+      transition: transform .28s ease;
+      display: flex;
+      flex-direction: column;
+      padding-top: 92px;
+      overflow: hidden;
+    }
+    .mobile-menu.show { transform: translateX(0); }
+    .mobile-menu::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: rgba(204,0,0,.18);
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .mobile-menu-body {
+      flex: 1;
+      overflow: auto;
+      padding: 0 22px 26px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .mobile-search {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .mobile-search input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      border-radius: 20px;
+      color: white;
+      outline: none;
+      padding: 16px 18px 16px 48px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .mobile-search span {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 20px;
+    }
+    .mobile-link { display: grid; gap: 10px; }
+    .mobile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mobile-row > button:first-child {
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .32em;
+      padding: 0;
+      text-align: left;
+      opacity: .92;
+    }
+    .mobile-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #111111;
+      color: var(--gold);
+      font-size: 20px;
+    }
+    .mobile-toggle.open {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .mobile-submenu {
+      display: none;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 3px solid rgba(204,0,0,.2);
+      margin-top: 8px;
+    }
+    .mobile-submenu.show { display: grid; }
+    .mobile-submenu button {
+      border: 0;
+      background: none;
+      color: #71717a;
+      padding: 4px 0;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mobile-submenu button:hover { color: white; }
+    .mobile-bottom {
+      padding-top: 14px;
+      display: grid;
+      gap: 16px;
+      margin-top: auto;
+    }
+    .mobile-shop-btn {
+      border: 0;
+      border-radius: 22px;
+      background: var(--primary);
+      color: white;
+      padding: 18px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      box-shadow: 0 18px 36px rgba(204,0,0,.22);
+    }
+    .mobile-socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      color: #71717a;
+      font-size: 28px;
+      padding-bottom: 6px;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #111111;
+      color: white;
+      font-size: 18px;
+    }
+
+    .admin-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 100px;
+      width: min(360px, calc(100% - 24px));
+      max-height: 500px;
+      background: rgba(10,10,10,.98);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.6);
+      z-index: 75;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+    .admin-panel.show { display: flex; }
+    .admin-head {
+      padding: 18px 20px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-title-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .admin-bell {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(212,175,55,.14);
+      border: 1px solid rgba(212,175,55,.25);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+    }
+    .admin-title {
+      margin: 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 900;
+    }
+    .admin-list {
+      padding: 14px;
+      overflow: auto;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+    .admin-empty {
+      padding: 50px 20px;
+      text-align: center;
+      color: #71717a;
+      display: grid;
+      gap: 8px;
+    }
+    .admin-empty strong {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: #52525b;
+    }
+    .admin-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.05);
+      display: grid;
+      gap: 8px;
+    }
+    .admin-row {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+    .pill.paypal { background: rgba(0,112,186,.18); color: #54b6f2; }
+    .pill.revolut { background: rgba(0,117,255,.18); color: #5aa1ff; }
+    .pill.whatsapp { background: rgba(34,197,94,.16); color: #4ade80; }
+    .admin-time { font-size: 9px; color: #6b7280; font-weight: 800; }
+    .admin-main {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .admin-desc {
+      font-size: 10px;
+      color: #71717a;
+      line-height: 1.55;
+    }
+    .admin-foot {
+      padding: 14px;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .clear-btn {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: transparent;
+      color: #71717a;
+      padding: 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 900;
+    }
+    .clear-btn:hover { background: rgba(255,255,255,.04); color: white; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    @media (min-width: 768px) {
+      .top-spacer { height: 114px; }
+      .wa-alert {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .grid-products { gap: 22px; }
+      .section { padding: 76px 0 110px; }
+      .differentials-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 44px; }
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .footer-logo { width: 82px; height: 82px; }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-only { display: flex; }
+      .mobile-only { display: none; }
+      .desktop-nav { display: flex; }
+      .nav-actions { display: flex; }
+      .grid-products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+      .hero { min-height: calc(100vh - 100px); }
+      .buy-fab {
+        inset: auto;
+        right: 16px;
+        bottom: 16px;
+        padding: 14px 20px;
+      }
+      .selector-value { font-size: 22px; }
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div id="adminPanel" class="admin-panel"></div>
+
+    <header id="navbar" class="navbar">
+      <div class="container navbar-inner">
+        <div class="brand-wrap">
+          <div class="brand" data-nav="home">
+            <div class="brand-badge">BNC</div>
+            <div class="brand-text desktop-only">Bola Na Camisola</div>
+          </div>
+
+          <div class="search-wrap desktop-only">
+            <span class="search-icon">⌕</span>
+            <input id="desktopSearch" class="search-input" type="text" placeholder="Pesquisar..." />
+          </div>
+        </div>
+
+        <nav class="desktop-nav" id="desktopNav"></nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="openCartDesktop" aria-label="Abrir carrinho">🛍️<span id="cartCountDesktop" class="cart-count hidden">0</span></button>
+          <button class="shop-btn" data-nav="best-sellers">Ver Loja</button>
+        </div>
+
+        <div class="mobile-only" style="gap:10px; align-items:center;">
+          <button class="mobile-btn" id="openCartMobile" aria-label="Abrir carrinho">🛍️<span id="cartCountMobile" class="cart-count hidden">0</span></button>
+          <button class="mobile-btn" id="openMobileSearch" aria-label="Abrir menu com pesquisa">⌕</button>
+          <button class="mobile-btn" id="toggleMobileMenu" aria-label="Abrir menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="top-spacer"></div>
+
+    <div class="mobile-hint mobile-only">Abre o menu <span class="gold">☰</span> para ver todas as secções</div>
+
+    <section class="promo-banner">
+      <div class="promo-track">
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+        <div class="promo-item"><span class="tiny">Bola Na Camisola</span><span class="dot"></span><span class="offer">5 Camisolas por <span class="gold">79,99€</span></span><span class="dot"></span></div>
+      </div>
+    </section>
+
+    <main id="mainContent" class="main-content"></main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo" data-nav="home">BNC</div>
+            <p class="footer-desc">Na Bola Na Camisola, encontras camisolas de futebol com ótima qualidade e bons detalhes. Camisola 1.1, igual à que vês em campo.</p>
+            <div class="socials">
+              <a class="social-btn" href="https://www.instagram.com/bola_na_camisola?igsh=MTE4NTlqMzB5ZnMzdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+              <button class="social-btn" id="toggleAdminPanel" type="button" aria-label="Painel do dono">🔔</button>
+            </div>
+          </div>
+
+          <div>
+            <h5>Navegação</h5>
+            <ul class="footer-links">
+              <li><button data-nav="home">Início</button></li>
+              <li><button data-nav="best-sellers">Mais Vendidas</button></li>
+              <li><button data-nav="liga-pt">Liga Portuguesa</button></li>
+              <li><button data-nav="selecoes">Seleções</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5>Suporte</h5>
+            <ul class="footer-links">
+              <li><button data-nav="info">Informações</button></li>
+              <li><a href="https://wa.me/351939177400" target="_blank" rel="noopener noreferrer">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5>Pagamento</h5>
+            <ul class="footer-links">
+              <li><a href="https://www.paypal.me/OwnerNS2020" target="_blank" rel="noopener noreferrer">PayPal</a></li>
+              <li><a href="https://revolut.me/nunoug9zp" target="_blank" rel="noopener noreferrer">Revolut</a></li>
+              <li><a href="https://wa.me/351939177400" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="copyright">© 2026 Bola Na Camisola. Todos os direitos reservados.</div>
+          <div class="payments">
+            <span class="pay-chip">Visa</span>
+            <span class="pay-chip">Mastercard</span>
+            <span class="pay-chip">PayPal</span>
+            <span class="pay-chip">Revolut</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="float-wa">
+      <a href="https://wa.me/351939177400" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆</a>
+    </div>
+  </div>
+
+  <div id="pageOverlay" class="overlay"></div>
+
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-wrap">
+        <div class="drawer-icon">🛍️</div>
+        <div>
+          <h3 class="drawer-title">O Teu Carrinho</h3>
+          <p id="cartSubtitle" class="drawer-subtitle">0 itens selecionados</p>
+        </div>
+      </div>
+      <button class="drawer-close" id="closeCart">✕</button>
+    </div>
+    <div id="cartBody" class="drawer-body"></div>
+    <div id="cartFoot" class="drawer-foot"></div>
+  </aside>
+
+  <aside id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <button class="mobile-close" id="closeMobileMenu">✕</button>
+    <div class="mobile-menu-body">
+      <div class="mobile-search">
+        <span>⌕</span>
+        <input id="mobileSearch" type="text" placeholder="Procurar camisolas..." />
+      </div>
+      <div id="mobileNavList"></div>
+      <div class="mobile-bottom">
+        <button class="mobile-shop-btn" data-nav="best-sellers">Ver Toda a Loja</button>
+        <div class="mobile-socials">
+          <a href="https://www.instagram.com/bola_na_camisola?igsh=MTE4NTlqMzB5ZnMzdA==" target="_blank" rel="noopener noreferrer">◎</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const state = {
+      currentSection: "home",
+      activeLigaPt: "sporting",
+      activePremier: "arsenal",
+      activeLigaEsp: "real-madrid",
+      activeSelecao: "portugal",
+      searchTerm: "",
+      cart: [],
+      showCart: false,
+      showAdminPanel: false,
+      mobileMenu: false,
+      adminNotifications: JSON.parse(localStorage.getItem("bnc_orders") || "[]")
+    };
+
+    const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+
+    const NAV_LINKS = [
+      { name: "Início", id: "home" },
+      { name: "Popular", id: "best-sellers" },
+      { name: "Portugal", id: "liga-pt", dropdown: [
+        { name: "Sporting CP", id: "liga-pt", subId: "sporting" },
+        { name: "SL Benfica", id: "liga-pt", subId: "benfica" },
+        { name: "FC Porto", id: "liga-pt", subId: "porto" }
+      ]},
+      { name: "Inglaterra", id: "premier-league", dropdown: [
+        { name: "Arsenal", id: "premier-league", subId: "arsenal" },
+        { name: "Man City", id: "premier-league", subId: "man-city" },
+        { name: "Man United", id: "premier-league", subId: "man-united" },
+        { name: "Liverpool", id: "premier-league", subId: "liverpool" },
+        { name: "Chelsea", id: "premier-league", subId: "chelsea" }
+      ]},
+      { name: "Espanha", id: "liga-espanhola", dropdown: [
+        { name: "Real Madrid", id: "liga-espanhola", subId: "real-madrid" },
+        { name: "FC Barcelona", id: "liga-espanhola", subId: "barcelona" },
+        { name: "Atlético", id: "liga-espanhola", subId: "atletico" }
+      ]},
+      { name: "Mundo", id: "selecoes", dropdown: [
+        { name: "Portugal", id: "selecoes", subId: "portugal" },
+        { name: "Brasil", id: "selecoes", subId: "brasil" },
+        { name: "França", id: "selecoes", subId: "franca" },
+        { name: "Espanha", id: "selecoes", subId: "espanha" },
+        { name: "México", id: "selecoes", subId: "mexico" }
+      ]},
+      { name: "Informações", id: "info" }
+    ];
+
+    const BEST_SELLERS = [
+      { name: "Sporting Alternativa Preta", price: "24,99€", image: "https://img4-cdn.yupoo.store/25/08/13/6/d/6daed069687e539e1d6ed732.webp", tag: "Campeão" },
+      { name: "FC Porto 25/26 Principal", price: "24,99€", image: "https://www.afabricadastailandesas.com/cdn/shop/files/CamisolaFCPortoPrincipal2526_VersaoHomem-FORNECEDOR_10_800x.jpg?v=1769818424", tag: "Popular" },
+      { name: "SL Benfica 25/26 Principal", price: "24,99€", image: "https://img9-cdn.yupoo.store/p/2025/06/12/2/d/2d05c393e35d8aa08474f854.jpg", tag: "Novo" }
+    ];
+
+    const LIGA_PT = [
+      {
+        id: "sporting",
+        name: "Sporting CP",
+        subtitle: "O Esforço, a Devoção, a Devoção e a Glória",
+        products: [
+          { name: "Sporting 25/26 Principal", price: "24,99€", image: "https://cdnx.jumpseller.com/bombonera-pt/image/65159599/resize/400/400?1751792773", tag: "Campeão" },
+          { name: "Sporting 25/26 Alternativa", price: "24,99€", image: "https://img4-cdn.yupoo.store/p/2025/07/28/3/d/3dd7a8ec99edae486d04edfa.jpg" },
+          { name: "Sporting 25/26 Terceira", price: "24,99€", image: "https://cdnx.jumpseller.com/bombonera-pt/image/66083424/resize/1000/1000?1754045484" },
+          { name: "Sporting Stromp", price: "24,99€", image: "https://img5-cdn.yupoo.store/25/11/05/4/8/486870186a48d7e511d55d17.jpg", tag: "Clássico" },
+          { name: "Sporting Alternativa Preta", price: "24,99€", image: "https://img4-cdn.yupoo.store/25/08/13/6/d/6daed069687e539e1d6ed732.webp" },
+          { name: "Sporting Cancro Da Mama", price: "24,99€", image: "https://img6-cdn.yupoo.store/25/11/06/d/b/dbf671c1aa64221fe72f0355.webp" }
+        ]
+      },
+      {
+        id: "benfica",
+        name: "SL Benfica",
+        subtitle: "E Pluribus Unum",
+        products: [
+          { name: "Benfica 25/26 Principal", price: "24,99€", image: "https://img9-cdn.yupoo.store/p/2025/06/12/2/d/2d05c393e35d8aa08474f854.jpg", tag: "Novo" },
+          { name: "Benfica 25/26 Alternativa", price: "24,99€", image: "https://img9-cdn.yupoo.store/25/08/27/8/1/818f7e9b4249fd592c38ea7b.webp" },
+          { name: "Benfica 25/26 Alternativa", price: "24,99€", image: "https://img7-cdn.yupoo.store/p/2025/06/23/4/3/437a8ac948d3d0c5c7b665cf.jpg", tag: "Clássico" },
+          { name: "Benfica 25/26 Alternativa", price: "24,99€", image: "https://gmstorept.com/cdn/shop/files/F0B84D00-77C4-4A36-84B4-055FEB0FA275_800x.jpg?v=1750859908" },
+          { name: "Benfica 25/26 Guarda Redes", price: "24,99€", image: "https://img9-cdn.yupoo.store/2026/01/28/4/6/467e353b79e01a42.jpg" }
+        ]
+      },
+      {
+        id: "porto",
+        name: "FC Porto",
+        subtitle: "A Vencer Desde 1893",
+        products: [
+          { name: "FC Porto 25/26 Principal", price: "24,99€", image: "https://www.afabricadastailandesas.com/cdn/shop/files/CamisolaFCPortoPrincipal2526_VersaoHomem-FORNECEDOR_10_800x.jpg?v=1769818424" },
+          { name: "FC Porto 25/26 Alternativa", price: "24,99€", image: "https://cdnx.jumpseller.com/bombonera-pt/image/65119151/resize/1000/1000?1751755228" },
+          { name: "FC Porto 25/26 Alternativa", price: "24,99€", image: "https://img8-cdn.yupoo.store/2025/06/30/8/3/8395377387f22ecc.jpg" },
+          { name: "FC Porto 25/26 Pré Jogo", price: "24,99€", image: "https://www.afabricadastailandesas.com/cdn/shop/files/CamisolaFCPortoEdicaoEspecialAzul2526Homem_EdicaoLimitadaExclusiva_4_800x.jpg?v=1752119337", tag: "Limitada" },
+          { name: "FC Porto 24/25 Principal", price: "24,99€", image: "https://merceariadeportugal.com/cdn/shop/files/FCP1.1.jpg?v=1729458135", tag: "Clássico" }
+        ]
+      }
+    ];
+
+    const LIGA_ESP = [
+      {
+        id: "real-madrid",
+        name: "Real Madrid",
+        subtitle: "¡Hala Madrid y nada más!",
+        products: [
+          { name: "Real Madrid 25/26 Principal", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/img_1446-34ad997e186656432217730957038494-1024-1024.webp", tag: "Oficial" },
+          { name: "Real Madrid 25/26 Alternativa", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/877/086/products/012912ee-2d1fed207158d1332717516762199703-480-0.webp" },
+          { name: "Real Madrid 25/26 Terceira", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/20250524162804100-d95fe200746b59d1a817484513823298-1024-1024.webp" },
+          { name: "Real Madrid Fanswear Icons 2025-2026", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025110515010299-5a4f723bb9b6169a9617623753279208-1024-1024.webp", tag: "Especial" },
+          { name: "Real Madrid Fanswear Icons 2025-2026", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025091715070795-65b373063343ea106517581267398186-1024-1024.webp" },
+          { name: "Real Madrid Fanswear Icons 2025-2026", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025102310180155-d19149b1f88e18e3dd17613363526866-1024-1024.webp", tag: "Clássico" },
+          { name: "Real Madrid Guarda redes", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2026011216141112-b56ab734537fadc0ea17683165179886-1024-1024.webp", tag: "Clássico" },
+          { name: "Real Madrid Edição Especial", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/8be35d64-cff422d124615c5ca417654705400688-1024-1024.webp", tag: "Limitada" },
+          { name: "Real Madrid Edição Dragão", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/ed268784-232820c7de8360352317654703205671-1024-1024.webp" }
+        ]
+      },
+      {
+        id: "barcelona",
+        name: "FC Barcelona",
+        subtitle: "Més que un club",
+        products: [
+          { name: "Barcelona 25/26 Principal", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/c6b9926e-e97576a83aeb10934c17450813114063-1024-1024.webp", tag: "Oficial" },
+          { name: "Barcelona 25/26 Alternativa", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/7f3fff28bc-245425eb57d6545e0217405816124595-1024-1024.webp" },
+          { name: "Barcelona 25/26 Terceira", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025080218293496-3285baa31d4ca538fe17575371433921-1024-1024.webp" },
+          { name: "Barcelona 25/26 Quarta", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025082316303624-94fcddc6fa63b403f717561447130113-1024-1024.webp", tag: "Especial" },
+          { name: "Barcelona Equipamento de Treino", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025082220523012-39ce829995bf9a671617563226115794-1024-1024.webp" },
+          { name: "Barcelona Retro Clássico", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/f8ed8cfe-5b5a0c3e183b6301cb17437838674003-1024-1024.webp", tag: "Clássico" }
+        ]
+      },
+      {
+        id: "atletico",
+        name: "Atlético de Madrid",
+        subtitle: "Nunca dejes de creer",
+        products: [
+          { name: "Atlético Madrid 25/26 Principal", price: "24,99€", image: "https://img9-cdn.yupoo.store/p/2025/06/01/2/c/2c6a08404ca37d5ecf4d7b5d.jpg", tag: "Oficial" },
+          { name: "Atlético Madrid 25/26 Alternativa", price: "24,99€", image: "https://img8-cdn.yupoo.store/2026/01/01/b/9/b95d0034a5d8ee93.jpg" }
+        ]
+      }
+    ];
+
+    const PREMIER = [
+      {
+        id: "arsenal",
+        name: "Arsenal FC",
+        subtitle: "Victoria Concordia Crescit",
+        products: [
+          { name: "Camisola Principal Arsenal 25/26", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/876/620/products/camisa-arsenal-25-26-2025-206-titular-vermelha-modelo-torcedor-masculina-madueke-odegaard-saka-gabriel-martinelli-jesus-magalhaes-havertz-rice-zinchenko-zubimendi-1-ff9795cd1fae2dea1b17533925267442-640-0.webp", tag: "Oficial" },
+          { name: "Camisola Alternativa Arsenal 25/26 (Preta)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025062718141537-66aa261f7222832ebd17570348525528-1024-1024.webp" },
+          { name: "Camisola Terceira Arsenal 25/26 (Azul)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025082316301996-9f63ce4309162d80d117561451526337-1024-1024.webp" },
+          { name: "Camisola Retro Arsenal Clássica", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/c107a862-37127b10c8cfb8442f17437840476096-1024-1024.webp", tag: "Clássico" },
+          { name: "Camisola Edição Especial Arsenal", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/202505041333594-a35e0d22b69691309617464955829807-1024-1024.webp", tag: "Especial" }
+        ]
+      },
+      {
+        id: "man-city",
+        name: "Manchester City",
+        subtitle: "Superbia in Proelio",
+        products: [
+          { name: "Camisola Principal Man City 25/26", price: "24,99€", image: "https://www.afabricadastailandesas.com/cdn/shop/files/CAMISOLAMANCHESTERCITYI2526homem_10_800x.jpg?v=1741700512", tag: "Oficial" },
+          { name: "Camisola Alternativa Man City 25/26 (Azul Marinho)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/c2033b96-667b5aa9a9bde0e59b17424048368098-1024-1024.webp" },
+          { name: "Camisola Terceira Man City 25/26 (Bordô)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025081117010933-d353ab37183f19a44a17570218045365-1024-1024.webp" }
+        ]
+      },
+      {
+        id: "man-united",
+        name: "Manchester United",
+        subtitle: "The Red Devils",
+        products: [
+          { name: "Camisola Principal Man United 25/26", price: "24,99€", image: "https://futbolcamis.es/wp-content/uploads/2025/07/img_5703-scaled.jpeg", tag: "Oficial" },
+          { name: "Camisola Alternativa Man United 25/26 (Azul Marinho)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/00a5cab3-41e223c3589d23f2b417447377102729-1024-1024.webp" },
+          { name: "Camisola Alternativa Man United", price: "24,99€", image: "https://emporiosports.in/wp-content/uploads/2025/06/9138a965.jpg", tag: "Clássico" }
+        ]
+      },
+      {
+        id: "liverpool",
+        name: "Liverpool FC",
+        subtitle: "You'll Never Walk Alone",
+        products: [
+          { name: "Liverpool 25/26 Principal", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/img_36472-4d00aaaa56290ced0e17528520846759-1024-1024.webp", tag: "Oficial" },
+          { name: "Liverpool 25/26 Alternativa", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/047/204/products/img_0219-59ad10c3a95e3ce62717561288287142-480-0.webp" },
+          { name: "Liverpool 25/26 Terceira", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/99f8535b-bd818bfe42a098becb17454212649785-1024-1024.webp" }
+        ]
+      },
+      {
+        id: "chelsea",
+        name: "Chelsea FC",
+        subtitle: "Keep the Blue Flag Flying High",
+        products: [
+          { name: "Chelsea 25/26 Principal", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025062412524387-97030929ddcd99a90917508783189740-1024-1024.webp", tag: "Oficial" },
+          { name: "Chelsea 25/26 Alternativa", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/002/536/162/products/camisa-chelsea-away-25-26-torcedor-nike-branca-imagem1-webp-3bd0f583755f8acea817508158161463-640-0.webp" },
+          { name: "Chelsea Retro Clássico", price: "24,99€", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLnxvSfRvkZg1m_hQdvDgvu_pKNo22u-ucKgcroVxw9Y0oPwRr2d2hjDDb&s=10", tag: "Clássico" }
+        ]
+      }
+    ];
+
+    const SELECOES = [
+      {
+        id: "portugal",
+        name: "Portugal",
+        subtitle: "A Força dos Navegadores",
+        products: [
+          { name: "Camisola Principal Portugal 25/26", price: "24,99€", image: "https://cdnx.jumpseller.com/bombonera-pt/image/73988734/resize/1200/1200?1774382480", tag: "Oficial" },
+          { name: "Camisola Alternativa Portugal 25/26 (Branca/Azul)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025112714385281-66331e901b4d965f2617642615607660-1024-1024.webp" },
+          { name: "Camisola Retro Portugal 2004", price: "24,99€", image: "https://cdnx.jumpseller.com/bombonera-pt/image/69372740/resize/1200/1200?1774382540", tag: "Clássico" }
+        ]
+      },
+      {
+        id: "brasil",
+        name: "Brasil",
+        subtitle: "A Magia do Futebol",
+        products: [
+          { name: "Camisola Principal Brasil 25/26", price: "24,99€", image: "https://cdnx.jumpseller.com/tugao-sports/image/60288134/thumb/1079/1079?1746819078", tag: "Oficial" },
+          { name: "Camisola Alternativa Brasil 25/26 (Azul)", price: "24,99€", image: "https://img2-cdn.yupoo.store/26/04/14/7/8/78bd06c1411f2964307d3ea0.jpg" },
+          { name: "Camisola Retro Brasil 1970", price: "24,99€", image: "https://ireland.apollo.olxcdn.com/v1/files/u24308vm7dsl2-PT/image;s=1000x700", tag: "Clássico" }
+        ]
+      },
+      {
+        id: "franca",
+        name: "França",
+        subtitle: "Liberté, Égalité, Football",
+        products: [
+          { name: "França 25/26 Principal", price: "24,99€", image: "https://img8-cdn.yupoo.store/2026/04/02/4/e/4e2c620ede5b598c.jpg", tag: "Oficial" },
+          { name: "França 25/26 Alternativa", price: "24,99€", image: "https://img2-cdn.yupoo.store/2026/04/02/3/8/38d8d1acde738b38.jpg" },
+          { name: "França Retro 1998", price: "24,99€", image: "https://img1-cdn.yupoo.store/2026/04/17/0/7/07811b3c1865fc47.jpg", tag: "Clássico" }
+        ]
+      },
+      {
+        id: "espanha",
+        name: "Espanha",
+        subtitle: "La Furia Roja",
+        products: [
+          { name: "Camisola Principal Espanha 25/26", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/img_7695-3a7baa35dbb3b9834e17637763792362-1024-1024.webp", tag: "Oficial" },
+          { name: "Camisola Alternativa Espanha 25/26 (Amarelo Neon)", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/b3c2b4ba-757314d6edbf412ec717742873067940-1024-1024.webp" },
+          { name: "Equipamento de Treino Espanha", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2026011613181732-99efeecec7b46a2f3217685883539999-1024-1024.webp" },
+          { name: "Camisola Edição Especial Espanha", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2025112714441885-74fa1a8dd6394cedca17642612605670-1024-1024.webp", tag: "Limitada" }
+        ]
+      },
+      {
+        id: "mexico",
+        name: "México",
+        subtitle: "Orgullo y Pasión",
+        products: [
+          { name: "Camisola Principal México 25/26", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/ae3574c2-491165cffb985fced017626260787885-1024-1024.webp", tag: "Oficial" },
+          { name: "Camisola Alternativa México 25/26 (Cinzento Pattern)", price: "24,99€", image: "https://img6-cdn.yupoo.store/25/11/05/8/e/8ecfbb8dbeb06cb68e87d607.jpg" },
+          { name: "Equipamento de Treino México", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2026031408464194-308fc5f325f435411717736679025393-1024-1024.webp" },
+          { name: "Camisola Edição Especial México", price: "24,99€", image: "https://acdn-us.mitiendanube.com/stores/001/402/723/products/2026031408483329-d1ff0eedc51d00f87417736677827164-1024-1024.webp", tag: "Limitada" }
+        ]
+      }
+    ];
+
+    const DIFFERENTIALS = [
+      {
+        icon: "🛡️",
+        title: "Materiais Premium",
+        desc: "Tecidos de alta performance e acabamentos de luxo para o máximo conforto e durabilidade."
+      },
+      {
+        icon: "🚚",
+        title: "Entrega Rápida",
+        desc: "Recebe a tua encomenda em casa com toda a comodidade em cerca de 7 dias úteis."
+      },
+      {
+        icon: "🔒",
+        title: "Pagamento Seguro",
+        desc: "Transações 100% protegidas através de PayPal, Revolut, MB Way, Multibanco e Cartão de Crédito."
+      }
+    ];
+
+    function aggregateAllProducts() {
+      const all = [];
+      BEST_SELLERS.forEach(p => all.push({ ...p, category: "Mais Vendidas" }));
+      LIGA_PT.forEach(c => c.products.forEach(p => all.push({ ...p, category: c.name })));
+      LIGA_ESP.forEach(c => c.products.forEach(p => all.push({ ...p, category: c.name })));
+      PREMIER.forEach(c => c.products.forEach(p => all.push({ ...p, category: c.name })));
+      SELECOES.forEach(c => c.products.forEach(p => all.push({ ...p, category: c.name })));
+      return all;
+    }
+
+    function sectionHeader(title, subtitle, meta = "") {
+      return `
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>${subtitle}</span></div>
+          <h2 class="section-title">${title}</h2>
+          ${meta ? `<div class="section-meta">${meta}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function productCard(product, index) {
+      return `
+        <article class="card" data-product-index="${index}" data-name="${escapeAttr(product.name)}" data-price="${escapeAttr(product.price)}" data-image="${escapeAttr(product.image)}">
+          <div class="card-media">
+            <img src="${product.image}" alt="${escapeAttr(product.name)}" loading="lazy" referrerpolicy="no-referrer">
+            ${product.tag ? `<div class="tag">${product.tag}</div>` : ""}
+            <button class="buy-fab add-to-cart-btn" type="button">Comprar</button>
+          </div>
+          <div class="card-body">
+            <div class="sizes-head"><span>Tamanhos Disponíveis</span><span class="line"></span></div>
+            <div class="size-row">
+              ${SIZES.map(size => `<button class="size-btn" type="button" data-size="${size}">${size}</button>`).join("")}
+            </div>
+            <h4 class="product-name">${product.name}</h4>
+            <div class="price-row">
+              <span class="price">${product.price}</span>
+              <span class="stars">★ <strong>5.0</strong></span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function whatsappAlert(text) {
+      return `
+        <div class="wa-alert">
+          <div class="wa-left">
+            <div class="wa-icon">✆</div>
+            <p class="wa-text">${text}</p>
+          </div>
+          <a class="wa-btn" href="https://wa.me/351939177400" target="_blank" rel="noopener noreferrer">WhatsApp →</a>
+        </div>
+      `;
+    }
+
+    function renderHero() {
+      return `
+        <section class="hero">
+          <div class="bg-glow primary large" style="top: -80px; right: -80px;"></div>
+          <div class="bg-glow gold large" style="left: -90px; bottom: -100px;"></div>
+          <div class="container">
+            <div class="hero-tag"><span class="hero-line"></span><span>Premium Football Store</span><span class="hero-line"></span></div>
+            <h1>As melhores <br><span>do mundo</span></h1>
+            <div class="hero-divider"></div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProductSection(title, subtitle, products, extraMeta = "") {
+      return `
+        <section class="section">
+          <div class="bg-glow primary large" style="right: -120px; bottom: -80px;"></div>
+          <div class="container">
+            ${sectionHeader(title, subtitle, extraMeta)}
+            <div class="grid-products">
+              ${products.map(productCard).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSelectableSection(sectionId, title, subtitle, items, activeId, selectorLabel) {
+      const current = items.find(item => item.id === activeId) || items[0];
+      return `
+        <section class="section">
+          <div class="bg-glow gold large" style="right: -120px; bottom: -120px;"></div>
+          <div class="container">
+            ${sectionHeader(title, subtitle)}
+            <div class="selector" data-selector="${sectionId}">
+              <button class="selector-button" type="button">
+                <div>
+                  <div class="selector-label">${selectorLabel}</div>
+                  <div class="selector-value">${current.name}</div>
+                </div>
+                <div class="chev">›</div>
+              </button>
+              <div class="selector-menu">
+                ${items.map(item => `<button class="selector-option ${item.id === current.id ? "active" : ""}" data-select-section="${sectionId}" data-select-id="${item.id}" type="button">${item.name}</button>`).join("")}
+              </div>
+            </div>
+            <p class="section-subtitle-center">${current.subtitle}</p>
+            <div class="grid-products">
+              ${current.products.map(productCard).join("")}
+            </div>
+            ${whatsappAlert("Não encontras o modelo que procuras? Estamos a atualizar o site, mas temos mais modelos disponíveis.")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderInfo() {
+      return `
+        <section class="section">
+          <div class="bg-glow gold small" style="top: -60px; right: -40px;"></div>
+          <div class="bg-glow primary small" style="left: -40px; bottom: -50px;"></div>
+          <div class="container">
+            ${sectionHeader("Informação", "Apoio ao Cliente")}
+            ${whatsappAlert("Dúvidas sobre tamanhos ou envios? Fala connosco no WhatsApp para resposta imediata.")}
+            <div class="differentials-grid">
+              ${DIFFERENTIALS.map(item => `
+                <article class="diff-card">
+                  <div class="diff-corner"></div>
+                  <div class="diff-icon">${item.icon}</div>
+                  <h3 class="diff-title">${item.title}</h3>
+                  <p class="diff-desc">${item.desc}</p>
+                  <div class="diff-line"></div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSearch() {
+      const term = state.searchTerm.trim();
+      const all = aggregateAllProducts();
+      const results = all.filter(item => {
+        const q = term.toLowerCase();
+        return item.name.toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q);
+      });
+
+      return `
+        <section class="section">
+          <div class="bg-glow gold large" style="top: -100px; right: -80px;"></div>
+          <div class="container">
+            ${sectionHeader(`Pesquisa: &quot;${escapeHtml(term)}&quot;`, "Resultados Encontrados", `${results.length} ${results.length === 1 ? "resultado" : "resultados"} para a tua procura`)}
+            ${results.length ? `
+              <div class="grid-products">
+                ${results.map(productCard).join("")}
+              </div>
+            ` : `
+              <div class="search-empty">
+                <div class="big">⌕</div>
+                <h3>Nenhum resultado encontrado</h3>
+                <p>Não conseguimos encontrar nada para &quot;${escapeHtml(term)}&quot;. Tenta pesquisar por outro clube, seleção ou jogador.</p>
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMain() {
+      let html = "";
+      if (state.currentSection === "home") html = renderHero();
+      if (state.currentSection === "best-sellers") html = renderProductSection("Mais Vendidas 25/26", "Os Favoritos", BEST_SELLERS);
+      if (state.currentSection === "liga-pt") html = renderSelectableSection("liga-pt", "Liga Portuguesa", "O Nosso Orgulho", LIGA_PT, state.activeLigaPt, "Selecionar Clube");
+      if (state.currentSection === "premier-league") html = renderSelectableSection("premier-league", "Premier League", "The Best League in the World", PREMIER, state.activePremier, "Selecionar Clube");
+      if (state.currentSection === "liga-espanhola") html = renderSelectableSection("liga-espanhola", "Liga Espanhola", "La Liga de las Estrellas", LIGA_ESP, state.activeLigaEsp, "Selecionar Clube");
+      if (state.currentSection === "selecoes") html = renderSelectableSection("selecoes", "Seleções", "Coleção Internacional", SELECOES, state.activeSelecao, "Selecionar Seleção");
+      if (state.currentSection === "info") html = renderInfo();
+      if (state.currentSection === "search") html = renderSearch();
+      document.getElementById("mainContent").innerHTML = html;
+      syncSearchInputs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDesktopNav() {
+      document.getElementById("desktopNav").innerHTML = NAV_LINKS.map(link => {
+        if (!link.dropdown) {
+          return `<div class="nav-item"><button class="nav-btn" data-nav="${link.id}">${link.name}</button></div>`;
+        }
+        return `
+          <div class="nav-item">
+            <button class="nav-btn" data-nav="${link.id}">${link.name}<span>›</span></button>
+            <div class="dropdown">
+              ${link.dropdown.map(item => `<button data-nav="${item.id}" data-subid="${item.subId || ""}">${item.name}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMobileNav() {
+      document.getElementById("mobileNavList").innerHTML = NAV_LINKS.map((link, index) => {
+        const menuId = `mobileSub-${index}`;
+        if (!link.dropdown) {
+          return `
+            <div class="mobile-link">
+              <div class="mobile-row">
+                <button data-nav="${link.id}">${link.name}</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="mobile-link">
+            <div class="mobile-row">
+              <button data-nav="${link.id}">${link.name}</button>
+              <button class="mobile-toggle" type="button" data-mobile-toggle="${menuId}">›</button>
+            </div>
+            <div class="mobile-submenu" id="${menuId}">
+              ${link.dropdown.map(item => `<button data-nav="${item.id}" data-subid="${item.subId || ""}">${item.name}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncSearchInputs() {
+      const desktop = document.getElementById("desktopSearch");
+      const mobile = document.getElementById("mobileSearch");
+      desktop.value = state.searchTerm;
+      mobile.value = state.searchTerm;
+    }
+
+    function navigateTo(section, subId) {
+      state.currentSection = section;
+      if (section === "liga-pt" && subId) state.activeLigaPt = subId;
+      if (section === "premier-league" && subId) state.activePremier = subId;
+      if (section === "liga-espanhola" && subId) state.activeLigaEsp = subId;
+      if (section === "selecoes" && subId) state.activeSelecao = subId;
+      renderMain();
+      closeMobileMenu();
+    }
+
+    function handleSearch(term) {
+      state.searchTerm = term;
+      if (term.trim()) {
+        state.currentSection = "search";
+      } else if (state.currentSection === "search") {
+        state.currentSection = "home";
+      }
+      renderMain();
+    }
+
+    function openCart() {
+      state.showCart = true;
+      document.getElementById("pageOverlay").classList.add("show");
+      document.getElementById("cartDrawer").classList.add("show");
+    }
+    function closeCart() {
+      state.showCart = false;
+      document.getElementById("cartDrawer").classList.remove("show");
+      if (!state.mobileMenu) document.getElementById("pageOverlay").classList.remove("show");
+    }
+    function openMobileMenu() {
+      state.mobileMenu = true;
+      document.getElementById("mobileMenu").classList.add("show");
+      document.getElementById("pageOverlay").classList.add("show");
+    }
+    function closeMobileMenu() {
+      state.mobileMenu = false;
+      document.getElementById("mobileMenu").classList.remove("show");
+      if (!state.showCart) document.getElementById("pageOverlay").classList.remove("show");
+    }
+
+    function getTotal() {
+      const count = state.cart.length;
+      if (count === 0) return 0;
+      if (count >= 5) return 79.99 + (count - 5) * 24.99;
+      return count * 24.99;
+    }
+
+    function renderCart() {
+      const count = state.cart.length;
+      const total = getTotal();
+      const standard = count * 24.99;
+      const savings = Math.max(0, standard - total);
+      document.getElementById("cartSubtitle").textContent = `${count} ${count === 1 ? "item" : "itens"} selecionados`;
+
+      const desktopCount = document.getElementById("cartCountDesktop");
+      const mobileCount = document.getElementById("cartCountMobile");
+      [desktopCount, mobileCount].forEach(el => {
+        el.textContent = count;
+        el.classList.toggle("hidden", count === 0);
+      });
+
+      const body = document.getElementById("cartBody");
+      const foot = document.getElementById("cartFoot");
+
+      if (!count) {
+        body.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-bag">🛍️</div>
+            <div>
+              <div style="font-size:18px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:6px;">Vazio</div>
+              <div style="font-size:13px;line-height:1.65;max-width:240px;">Ainda não adicionaste nenhuma camisola ao teu catálogo.</div>
+            </div>
+          </div>
+        `;
+        foot.innerHTML = "";
+        return;
+      }
+
+      body.innerHTML = `
+        ${count < 5 ? `
+          <div class="promo-note">
+            <div class="note-icon">→</div>
+            <div>
+              <div class="note-title gold">Promoção Ativa</div>
+              <div class="note-copy">Adiciona mais ${5 - count} ${5 - count === 1 ? "camisola" : "camisolas"} para desbloqueares o pack de <strong style="color:#fff;">5 por 79,99€</strong>.</div>
+            </div>
+          </div>
+        ` : `
+          <div class="active-pack">
+            <div class="note-icon">✔</div>
+            <div>
+              <div class="note-title" style="color:#4ade80;">Super Pack Ativado</div>
+              <div class="note-copy">Estás a aproveitar o preço especial de <strong style="color:#fff;">79,99€ pelos primeiros 5 itens</strong>. Unidades extra por 24,99€.</div>
+            </div>
+          </div>
+        `}
+        ${state.cart.map((item, index) => `
+          <div class="cart-item">
+            <div class="cart-thumb"><img src="${item.image}" alt="${escapeAttr(item.name)}" referrerpolicy="no-referrer"></div>
+            <div class="cart-info">
+              <div>
+                <h4 class="cart-name">${item.name}</h4>
+                <div class="cart-size">Tamanho: <span>${item.size}</span></div>
+              </div>
+              <div class="cart-row">
+                <div class="cart-price">${item.price}</div>
+                <button class="remove-btn" type="button" data-remove-index="${index}">✕ Remover</button>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      `;
+
+      const whatsappText = encodeURIComponent(`Olá! Gostava de encomendar os seguintes equipamentos:\n${state.cart.map(item => `- ${item.name} (Tamanho ${item.size})`).join("\n")}\n\nTotal Estimado: ${total.toFixed(2).replace('.', ',')}€`);
+
+      foot.innerHTML = `
+        <div class="total-box">
+          ${savings > 0 ? `<div class="save-row"><span>Poupança Total</span><strong>-${savings.toFixed(2).replace('.', ',')}€</strong></div>` : ""}
+          <div class="total-row"><span class="label">Subtotal Estimado</span><span class="value">${total.toFixed(2).replace('.', ',')}€</span></div>
+        </div>
+        <a class="pay-btn paypal" href="https://www.paypal.me/OwnerNS2020" target="_blank" rel="noopener noreferrer" data-checkout="PayPal">PayPal</a>
+        <a class="pay-btn revolut" href="https://revolut.me/nunoug9zp" target="_blank" rel="noopener noreferrer" data-checkout="Revolut">Revolut</a>
+        <a class="pay-btn whatsapp" href="https://wa.me/351939177400?text=${whatsappText}" target="_blank" rel="noopener noreferrer" data-checkout="WhatsApp">Finalizar via WhatsApp</a>
+        <div class="pay-note">Podes escolher pagar via PayPal, Revolut ou combinar no WhatsApp</div>
+      `;
+    }
+
+    function addToCart(product) {
+      state.cart.push(product);
+      renderCart();
+      setTimeout(openCart, 220);
+    }
+
+    function recordCheckout(method) {
+      const totalText = `${getTotal().toFixed(2).replace('.', ',')}€`;
+      const newNotif = {
+        method,
+        items: [...state.cart],
+        total: totalText,
+        timestamp: new Date().toISOString()
+      };
+      state.adminNotifications.push(newNotif);
+      localStorage.setItem("bnc_orders", JSON.stringify(state.adminNotifications));
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      const panel = document.getElementById("adminPanel");
+      panel.classList.toggle("show", state.showAdminPanel);
+      const notifications = [...state.adminNotifications].reverse();
+
+      panel.innerHTML = `
+        <div class="admin-head">
+          <div class="admin-title-wrap">
+            <div class="admin-bell">🔔</div>
+            <div><p class="admin-title">Painel do Dono</p></div>
+          </div>
+          <button class="drawer-close" id="closeAdminPanel">✕</button>
+        </div>
+        <div class="admin-list">
+          ${notifications.length ? notifications.map(notif => {
+            const cls = notif.method.toLowerCase().replace(/[^a-z]/g, "");
+            return `
+              <div class="admin-item">
+                <div class="admin-row">
+                  <span class="pill ${cls}">${notif.method}</span>
+                  <span class="admin-time">${new Date(notif.timestamp).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}</span>
+                </div>
+                <div class="admin-main">${notif.items.length} ${notif.items.length === 1 ? "Camisola" : "Camisolas"} • ${notif.total}</div>
+                <div class="admin-desc">${notif.items.map(item => item.name).join(", ")}</div>
+              </div>
+            `;
+          }).join("") : `
+            <div class="admin-empty">
+              <strong>Sem atividade recente</strong>
+              <span>Os cliques de pagamento aparecerão aqui.</span>
+            </div>
+          `}
+        </div>
+        ${notifications.length ? `<div class="admin-foot"><button class="clear-btn" id="clearAdminNotifs">Limpar Histórico</button></div>` : ""}
+      `;
+    }
+
+    function toggleAdminPanel() {
+      state.showAdminPanel = !state.showAdminPanel;
+      renderAdminPanel();
+    }
+
+    function clearAdminNotifs() {
+      state.adminNotifications = [];
+      localStorage.removeItem("bnc_orders");
+      renderAdminPanel();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    document.addEventListener("click", (event) => {
+      const navTarget = event.target.closest("[data-nav]");
+      if (navTarget) {
+        const section = navTarget.dataset.nav;
+        const subId = navTarget.dataset.subid || undefined;
+        navigateTo(section, subId);
+      }
+
+      if (event.target.closest("#openCartDesktop") || event.target.closest("#openCartMobile")) openCart();
+      if (event.target.closest("#closeCart")) closeCart();
+      if (event.target.closest("#toggleMobileMenu") || event.target.closest("#openMobileSearch")) openMobileMenu();
+      if (event.target.closest("#closeMobileMenu")) closeMobileMenu();
+      if (event.target.id === "pageOverlay") {
+        closeCart();
+        closeMobileMenu();
+      }
+
+      const selector = event.target.closest(".selector-button");
+      if (selector) {
+        selector.parentElement.classList.toggle("open");
+      }
+      if (!event.target.closest(".selector")) {
+        document.querySelectorAll(".selector").forEach(el => el.classList.remove("open"));
+      }
+
+      const selectOption = event.target.closest("[data-select-section]");
+      if (selectOption) {
+        const section = selectOption.dataset.selectSection;
+        const id = selectOption.dataset.selectId;
+        if (section === "liga-pt") state.activeLigaPt = id;
+        if (section === "premier-league") state.activePremier = id;
+        if (section === "liga-espanhola") state.activeLigaEsp = id;
+        if (section === "selecoes") state.activeSelecao = id;
+        renderMain();
+      }
+
+      const toggle = event.target.closest("[data-mobile-toggle]");
+      if (toggle) {
+        const menuId = toggle.dataset.mobileToggle;
+        const sub = document.getElementById(menuId);
+        const isOpen = sub.classList.toggle("show");
+        toggle.classList.toggle("open", isOpen);
+      }
+
+      const sizeBtn = event.target.closest(".size-btn");
+      if (sizeBtn) {
+        const row = sizeBtn.parentElement;
+        row.querySelectorAll(".size-btn").forEach(btn => btn.classList.remove("active"));
+        sizeBtn.classList.add("active");
+      }
+
+      const addBtn = event.target.closest(".add-to-cart-btn");
+      if (addBtn) {
+        const card = addBtn.closest(".card");
+        const sizeRow = card.querySelector(".size-row");
+        const activeSize = sizeRow.querySelector(".size-btn.active");
+        if (!activeSize) {
+          sizeRow.classList.add("shake");
+          setTimeout(() => sizeRow.classList.remove("shake"), 500);
+          return;
+        }
+        addToCart({
+          name: card.dataset.name,
+          price: card.dataset.price,
+          image: card.dataset.image,
+          size: activeSize.dataset.size
+        });
+        addBtn.classList.add("added");
+        addBtn.textContent = "Adicionado!";
+        setTimeout(() => {
+          addBtn.classList.remove("added");
+          addBtn.textContent = "Comprar";
+        }, 1600);
+      }
+
+      const removeBtn = event.target.closest("[data-remove-index]");
+      if (removeBtn) {
+        const index = Number(removeBtn.dataset.removeIndex);
+        state.cart.splice(index, 1);
+        renderCart();
+      }
+
+      const checkout = event.target.closest("[data-checkout]");
+      if (checkout) {
+        recordCheckout(checkout.dataset.checkout);
+      }
+
+      if (event.target.closest("#toggleAdminPanel")) toggleAdminPanel();
+      if (event.target.closest("#closeAdminPanel")) {
+        state.showAdminPanel = false;
+        renderAdminPanel();
+      }
+      if (event.target.closest("#clearAdminNotifs")) clearAdminNotifs();
+    });
+
+    document.getElementById("desktopSearch").addEventListener("input", e => handleSearch(e.target.value));
+    document.getElementById("mobileSearch").addEventListener("input", e => handleSearch(e.target.value));
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    renderDesktopNav();
+    renderMobileNav();
+    renderMain();
+    renderCart();
+    renderAdminPanel();
+  </script>
+</body>
+</html>
